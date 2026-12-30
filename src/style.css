@@ -345,6 +345,10 @@ pre {
 }
 .label {
     display: inline-block;
+    max-width: 200px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
     padding: 0 6px;
     border: 1px solid var(--border);
     border-radius: 4px;

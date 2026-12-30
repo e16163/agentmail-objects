@@ -240,7 +240,8 @@ export function App() {
     const orders = project(state.history)
     const shown = orders.filter((o) => [o.id, ...keys.map((k) => o.fields[k]?.values[k])].join(' ').toLowerCase().includes(query.toLowerCase()))
     const order = shown.find((o) => o.id === selected) ?? shown[0]
-    const pending = state.pending.find((p) => p.mail.message_id === selected) ?? state.pending[0]
+    const queue = [...state.pending].sort((a, b) => a.mail.timestamp.localeCompare(b.mail.timestamp))
+    const pending = queue.find((p) => p.mail.message_id === selected) ?? queue[0]
     useEffect(() => {
         try {
             localStorage.setItem(storage, JSON.stringify(store))
@@ -407,7 +408,7 @@ export function App() {
                         }}
                     >
                         {review
-                            ? state.pending.map((e) =>
+                            ? queue.map((e) =>
                                   row(e.mail.message_id, pending === e, e.mail.from, e.mail.timestamp, e.mail.subject || 'No subject', e.reason || '')
                               )
                             : shown.map((o) => {

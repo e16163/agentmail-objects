@@ -47,6 +47,17 @@ test('real imports require review', () => {
     assert.equal(s.pending.length, 1)
     assert.throws(() => normalize({}))
 })
+test('approving an order rechecks changes from the same sync', () => {
+    const order = { ...correction, message_id: 'order', timestamp: '2029-12-31', subject: 'Order #9001', text: 'Customer: Maya\nShip to: Portland, OR' }
+    const move = { ...correction, subject: 'New address for #9001' }
+    const stranger = { ...move, message_id: 'stranger', from: 'new@example.test' }
+    const synced = ingest(empty(), [order, move, stranger], true)
+    const first = synced.pending.find((e) => e.mail.message_id === 'order')
+    const next = resolve(synced, first, first)
+    const reasons = Object.fromEntries(next.pending.map((e) => [e.mail.message_id, e.reason]))
+    assert.deepEqual(reasons, { move: 'Confirm imported fields', stranger: 'New sender' })
+    assert.equal(next.history.length, 1)
+})
 test('explicit approval', () => {
     const s = demo()
     const m = s.pending[0]

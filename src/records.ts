@@ -105,9 +105,18 @@ export function resolve(state: State, item: Change, approved?: Change): State {
     if (!state.pending.includes(item)) throw Error('Already resolved')
     if (approved && (!/^\d{3,12}$/.test(approved.order) || !keys.some((k) => approved.values[k]?.trim())))
         throw Error('Enter the order number and at least one field')
-    return {
+    const next = {
         history: approved ? [...state.history, approved] : state.history,
         pending: state.pending.filter((e) => e !== item),
         dismissed: approved ? state.dismissed : [...state.dismissed, item.mail.message_id],
     }
+    if (!approved) return next
+    // Changes synced before their order existed were never compared with it.
+    const waiting = next.pending.filter((e) => e.reason === 'Unknown order' && e.order === approved.order)
+    const pending = next.pending.filter((e) => !waiting.includes(e))
+    return ingest(
+        { ...next, pending },
+        waiting.map((e) => e.mail),
+        true
+    )
 }

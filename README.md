@@ -26,17 +26,20 @@ Objects holds every message from a real inbox or an imported file, so nothing ch
 
 ## Connect an AgentMail inbox
 
-You need Node 24 or later and a read-only API key scoped to a test inbox.
+You need Node 24 or later and an API key for a test inbox. The key only needs the Message Read permission. Put both values in a file named `.env`, which git ignores:
 
 ```sh
-export AGENTMAIL_INBOX=your-inbox@agentmail.to
-export AGENTMAIL_API_KEY=your-key
-node server.mjs
+AGENTMAIL_INBOX=your-inbox@agentmail.to
+AGENTMAIL_API_KEY=your-key
+```
+
+```sh
+node --env-file=.env server.mjs
 ```
 
 Open http://127.0.0.1:8787, switch to **My inbox** and click **Sync**. The server reads up to 50 recent messages and never sends mail. The page keeps them in browser storage, and exports include the message text.
 
-The API client is tested against mock responses. I have not run it against a live inbox yet.
+I tested this on a live AgentMail inbox with two emails sent from Gmail in separate threads. Objects matched both to one order, and approving the second changed the destination from Portland to Seattle. The automated tests use mock responses.
 
 ## Limits
 
