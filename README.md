@@ -10,7 +10,7 @@ I built this as an independent prototype. It is not an AgentMail product.
 
 ## Try it
 
-Download `Objects.html` and open it in a browser. It runs on sample data and needs no install or account. Click **Walkthrough** to follow one order across two threads, or **Try an email** to write your own.
+[Open the demo](https://e16163.github.io/agentmail-objects/Objects.html). It runs on sample data and needs no install or account. Click **Walkthrough** to follow one order across two threads, or **Try an email** to write your own.
 
 ## What needs review
 
