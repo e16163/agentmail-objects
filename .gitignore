@@ -1,0 +1,8 @@
+node_modules/
+.env
+recordings/
+*.webm
+.render-test.mjs
+*.tgz
+*.zip
+.DS_Store
